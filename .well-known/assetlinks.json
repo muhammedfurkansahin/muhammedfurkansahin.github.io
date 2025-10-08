@@ -1,0 +1,8 @@
+[{
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.deva.ehrpersonel",
+      "sha256_cert_fingerprints": ["da:a3:56:ca:60:f5:d4:4f:e1:19:7e:19:7e:b6:02:db:7d:50:da:7b:7e:e6:d2:3c:95:66:b6:4d:9e:e9:db:76"]
+    }
+  }]
