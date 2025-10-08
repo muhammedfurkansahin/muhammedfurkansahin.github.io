@@ -3,7 +3,7 @@
     "details": [
       {
         "appID": "LWHDARMMMZ.com.devayazilim.iknetpersonel",
-        "paths": [ "/kurulum" ]
+        "paths": [ "/*" ]
       }
     ]
   }
