@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurulum Sayfası Bulunamadı</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+            text-align: center;
+            flex-direction: column;
+        }
+        .container {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .store-button {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 5px;
+            background-color: #007aff;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .google-play {
+            background-color: #3ddc84;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Uygulamayı Yükleyin</h1>
+        <p>Devam etmek için lütfen uygulamayı ilgili mağazadan indirin.</p>
+        <div>
+            <a id="app-store-link" class="store-button" href="https://apps.apple.com/tr/app/i-knet-personel/id6749858013?l=tr">App Store'dan İndir</a>
+            <a id="google-play-link" class="store-button google-play" href="https://play.google.com/store/apps/details?id=com.deva.ehrpersonel">Google Play'den Alın</a>
+        </div>
+    </div>
+
+    <script>
+        // Bu script, sayfa yüklendiğinde çalışır ve kullanıcıyı otomatik olarak yönlendirir.
+        window.onload = function() {
+            // Kullanıcının hangi işletim sistemini kullandığını tespit et
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+            // App Store linkinizi buraya yapıştırın
+            var appStoreUrl = 'https://apps.apple.com/tr/app/i-knet-personel/id6749858013?l=tr';
+            
+            // Google Play linkinizi buraya yapıştırın
+            var googlePlayUrl = 'https://play.google.com/store/apps/details?id=com.deva.ehrpersonel';
+
+            // iOS cihazları için (iPhone, iPad, iPod)
+            if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                window.location.href = appStoreUrl;
+            }
+            // Android cihazları için
+            else if (/android/i.test(userAgent)) {
+                window.location.href = googlePlayUrl;
+            }
+            // Diğerleri (örn: masaüstü) bu sayfada kalır ve butonları görür.
+        };
+    </script>
+
+</body>
+</html>
