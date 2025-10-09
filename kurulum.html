@@ -80,9 +80,9 @@
                 // 2 saniye sonra uygulama açılmadıysa mağazaya yönlendir
                 setTimeout(function() {
                     var endTime = new Date().getTime();
-                    if (endTime - startTime < 2100) { // Uygulama açılmadı
+                    {% comment %} if (endTime - startTime < 2100) { // Uygulama açılmadı
                         window.location.href = appStoreUrl;
-                    }
+                    } {% endcomment %}
                 }, 2000);
             }
             // Android cihazları için
@@ -97,9 +97,9 @@
                 // 2 saniye sonra uygulama açılmadıysa mağazaya yönlendir
                 setTimeout(function() {
                     var endTime = new Date().getTime();
-                    if (endTime - startTime < 2100) { // Uygulama açılmadı
+                    {% comment %} if (endTime - startTime < 2100) { // Uygulama açılmadı
                         window.location.href = googlePlayUrl;
-                    }
+                    } {% endcomment %}
                 }, 2000);
             }
             // Diğerleri (örn: masaüstü) bu sayfada kalır ve butonları görür.
