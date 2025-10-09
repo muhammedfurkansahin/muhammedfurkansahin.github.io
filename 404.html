@@ -88,26 +88,43 @@
             // Android cihazları için
             else if (/android/i.test(userAgent)) {
                 console.log('Android detected, trying to open app');
+                console.log('User Agent:', userAgent);
+                console.log('Current URL:', window.location.href);
                 
-                // Yöntem 1: Direkt app link
+                // Test 1: Direkt app link (hemen)
                 var appUrl = 'https://muhammedfurkansahin.github.io/kurulum';
-                console.log('Trying method 1 with URL:', appUrl);
+                console.log('Test 1: Trying direct app link:', appUrl);
                 
-                // Uygulamayı açmaya çalış
-                window.location.href = appUrl;
-                
-                // Yöntem 2: Intent ile deneme (2 saniye sonra)
+                // Test 2: Intent URL (1 saniye sonra)
                 setTimeout(function() {
-                    console.log('Trying method 2 with intent');
+                    console.log('Test 2: Trying intent URL');
                     var intentUrl = 'intent://muhammedfurkansahin.github.io/kurulum#Intent;scheme=https;package=com.deva.ehrpersonel;end';
+                    console.log('Intent URL:', intentUrl);
                     window.location.href = intentUrl;
+                }, 1000);
+                
+                // Test 3: Custom scheme (2 saniye sonra)
+                setTimeout(function() {
+                    console.log('Test 3: Trying custom scheme');
+                    var customScheme = 'ehrpersonel://kurulum';
+                    console.log('Custom scheme:', customScheme);
+                    window.location.href = customScheme;
                 }, 2000);
                 
-                // Yöntem 3: Custom scheme ile deneme (4 saniye sonra)
+                // Test 4: Alternative intent (3 saniye sonra)
                 setTimeout(function() {
-                    console.log('Trying method 3 with custom scheme');
-                    var customScheme = 'com.deva.ehrpersonel://kurulum';
-                    window.location.href = customScheme;
+                    console.log('Test 4: Trying alternative intent');
+                    var altIntent = 'intent://#Intent;scheme=https;package=com.deva.ehrpersonel;S.browser_fallback_url=https://muhammedfurkansahin.github.io/kurulum;end';
+                    console.log('Alternative intent:', altIntent);
+                    window.location.href = altIntent;
+                }, 3000);
+                
+                // Test 5: Direct package (4 saniye sonra)
+                setTimeout(function() {
+                    console.log('Test 5: Trying direct package');
+                    var packageUrl = 'intent://#Intent;package=com.deva.ehrpersonel;end';
+                    console.log('Package URL:', packageUrl);
+                    window.location.href = packageUrl;
                 }, 4000);
             }
             // Diğerleri (örn: masaüstü) bu sayfada kalır ve butonları görür.
