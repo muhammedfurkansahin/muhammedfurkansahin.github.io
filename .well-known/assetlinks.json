@@ -3,6 +3,6 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.deva.ehrpersonel",
-      "sha256_cert_fingerprints": ["da:a3:56:ca:60:f5:d4:4f:e1:19:7e:19:7e:b6:02:db:7d:50:da:7b:7e:e6:d2:3c:95:66:b6:4d:9e:e9:db:76"]
+      "sha256_cert_fingerprints": ["A8:35:A0:87:B9:4E:35:7F:99:15:FC:E2:24:59:A5:8B:9B:CC:E6:33:0F:E7:99:41:33:A8:A9:76:F3:85:98:D5"]
     }
   }]
