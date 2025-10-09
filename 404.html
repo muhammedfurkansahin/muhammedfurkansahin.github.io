@@ -70,11 +70,37 @@
 
             // iOS cihazları için (iPhone, iPad, iPod)
             if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
-                window.location.href = appStoreUrl;
+                // Önce uygulamayı açmaya çalış (iOS app link)
+                var appUrl = 'https://muhammedfurkansahin.github.io/kurulum';
+                var startTime = new Date().getTime();
+                
+                // Uygulamayı açmaya çalış
+                window.location.href = appUrl;
+                
+                // 2 saniye sonra uygulama açılmadıysa mağazaya yönlendir
+                setTimeout(function() {
+                    var endTime = new Date().getTime();
+                    if (endTime - startTime < 2100) { // Uygulama açılmadı
+                        window.location.href = appStoreUrl;
+                    }
+                }, 2000);
             }
             // Android cihazları için
             else if (/android/i.test(userAgent)) {
-                window.location.href = googlePlayUrl;
+                // Önce uygulamayı açmaya çalış (Android app link)
+                var appUrl = 'https://muhammedfurkansahin.github.io/kurulum';
+                var startTime = new Date().getTime();
+                
+                // Uygulamayı açmaya çalış
+                window.location.href = appUrl;
+                
+                // 2 saniye sonra uygulama açılmadıysa mağazaya yönlendir
+                setTimeout(function() {
+                    var endTime = new Date().getTime();
+                    if (endTime - startTime < 2100) { // Uygulama açılmadı
+                        window.location.href = googlePlayUrl;
+                    }
+                }, 2000);
             }
             // Diğerleri (örn: masaüstü) bu sayfada kalır ve butonları görür.
         };
