@@ -87,20 +87,28 @@
             }
             // Android cihazları için
             else if (/android/i.test(userAgent)) {
-                // Önce uygulamayı açmaya çalış (Android app link)
+                console.log('Android detected, trying to open app');
+                
+                // Yöntem 1: Direkt app link
                 var appUrl = 'https://muhammedfurkansahin.github.io/kurulum';
-                var startTime = new Date().getTime();
+                console.log('Trying method 1 with URL:', appUrl);
                 
                 // Uygulamayı açmaya çalış
                 window.location.href = appUrl;
                 
-                // 2 saniye sonra uygulama açılmadıysa mağazaya yönlendir
+                // Yöntem 2: Intent ile deneme (2 saniye sonra)
                 setTimeout(function() {
-                    var endTime = new Date().getTime();
-                    {% comment %} if (endTime - startTime < 2100) { // Uygulama açılmadı
-                        window.location.href = googlePlayUrl;
-                    } {% endcomment %}
+                    console.log('Trying method 2 with intent');
+                    var intentUrl = 'intent://muhammedfurkansahin.github.io/kurulum#Intent;scheme=https;package=com.deva.ehrpersonel;end';
+                    window.location.href = intentUrl;
                 }, 2000);
+                
+                // Yöntem 3: Custom scheme ile deneme (4 saniye sonra)
+                setTimeout(function() {
+                    console.log('Trying method 3 with custom scheme');
+                    var customScheme = 'com.deva.ehrpersonel://kurulum';
+                    window.location.href = customScheme;
+                }, 4000);
             }
             // Diğerleri (örn: masaüstü) bu sayfada kalır ve butonları görür.
         };
